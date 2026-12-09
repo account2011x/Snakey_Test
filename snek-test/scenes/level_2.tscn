@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://k7l3hyv4xowv"]
+
+[ext_resource type="Texture2D" uid="uid://weskbkl2nr48" path="res://assets/bg.png" id="1_jm1iu"]
+[ext_resource type="PackedScene" uid="uid://cblard76tbj2e" path="res://scenes/hud.tscn" id="2_pbc48"]
+
+[node name="level2" type="Node2D" unique_id=1060805339]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=825919359]
+position = Vector2(500, 550)
+texture = ExtResource("1_jm1iu")
+
+[node name="Hud" parent="." unique_id=46838599 instance=ExtResource("2_pbc48")]

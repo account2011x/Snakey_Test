@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cblard76tbj2e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toqtt"]
+bg_color = Color(1.540184e-06, 0.63599455, 0.954608, 1)
+
+[node name="Hud" type="CanvasLayer" unique_id=46838599]
+
+[node name="ScorePanel" type="Panel" parent="." unique_id=849538963]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toqtt")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=2085079511]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Score: 0"
