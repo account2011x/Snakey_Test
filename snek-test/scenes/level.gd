@@ -18,6 +18,7 @@ var regen_food : bool = true
 var old_data : Array
 var snake_data : Array
 var snake : Array
+var segment_style : StyleBoxFlat # Aussehen der Segmente in der gewaehlten Farbe
 
 # movement var
 var start_pos = Vector2(9, 9)
@@ -38,7 +39,8 @@ func new_game():
 	get_tree().call_group("segments", "queue_free")
 	$GameOverMenu.hide()
 	score = 0
-	$Hud.get_node("ScoreLabel").text = "SCORE: " + str(score)
+	update_score_label()
+	segment_style = null # Farbe beim naechsten Segment neu aus den Einstellungen holen
 	direction = up
 	can_move = true
 	generate_snake()
@@ -57,6 +59,16 @@ func end_game():
 func _on_game_over_menu_restart() -> void:
 	new_game()
 
+func _on_game_over_menu_back_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/start_menu.tscn")
+
+func get_display_name() -> String:
+	return Settings.player_name if Settings.player_name != "" else "Spieler"
+
+func update_score_label():
+	$Hud.get_node("ScoreLabel").text = get_display_name() + "  |  SCORE: " + str(score)
+
 # snake
 func generate_snake():
 	old_data.clear()
@@ -70,8 +82,17 @@ func add_segment(pos):
 	snake_data.append(pos)
 	var segement = snake_scene.instantiate()
 	segement.position = (pos * cell_size) + Vector2(0, cell_size)
+	segement.add_theme_stylebox_override("panel", get_segment_style(segement))
 	add_child(segement)
 	snake.append(segement)
+
+# Kopiert den Stil aus snake_segment.tscn (runde Ecken) und setzt die Farbe aus den Einstellungen.
+# Wird einmal pro Spiel erzeugt und von allen Segmenten geteilt.
+func get_segment_style(segment: Panel) -> StyleBoxFlat:
+	if segment_style == null:
+		segment_style = segment.get_theme_stylebox("panel").duplicate()
+		segment_style.bg_color = Settings.snake_color
+	return segment_style
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -126,7 +147,7 @@ func check_food_eaten():
 	# add segement
 	if snake_data[0] == food_pos:
 		score += 1
-		$Hud.get_node("ScoreLabel").text = "SCORE: " + str(score)
+		update_score_label()
 		add_segment(old_data[-1])
 		move_food()
 

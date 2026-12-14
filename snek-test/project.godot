@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="snek_test"
-run/main_scene="uid://c3n88fm7h3td2"
+run/main_scene="res://scenes/start_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://scripts/settings.gd"
 
 [display]
 

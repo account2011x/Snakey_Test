@@ -29,3 +29,4 @@ process_mode = 2
 
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
 [connection signal="restart" from="GameOverMenu" to="." method="_on_game_over_menu_restart"]
+[connection signal="back_to_menu" from="GameOverMenu" to="." method="_on_game_over_menu_back_to_menu"]
